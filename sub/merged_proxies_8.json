@@ -1,0 +1,1037 @@
+{
+    "dns": {
+        "final": "localDns",
+        "rules": [
+            {
+                "disable_cache": true,
+                "outbound": "any",
+                "server": "defaultDns"
+            },
+            {
+                "clash_mode": "direct",
+                "server": "localDns"
+            },
+            {
+                "clash_mode": "global",
+                "server": "proxyDns"
+            },
+            {
+                "rule_set": "geosite-cn",
+                "server": "localDns"
+            },
+            {
+                "rule_set": "geosite-geolocation-!cn",
+                "server": "proxyDns"
+            }
+        ],
+        "servers": [
+            {
+                "address": "https://dns.google/dns-query",
+                "address_resolver": "defaultDns",
+                "address_strategy": "ipv4_only",
+                "detour": "🚀 节点选择",
+                "tag": "proxyDns"
+            },
+            {
+                "address": "223.5.5.5",
+                "address_resolver": "defaultDns",
+                "address_strategy": "ipv4_only",
+                "detour": "🟢 直连",
+                "tag": "localDns"
+            },
+            {
+                "address": "223.5.5.5",
+                "address_strategy": "ipv4_only",
+                "detour": "🟢 直连",
+                "tag": "defaultDns"
+            }
+        ],
+        "strategy": "ipv4_only"
+    },
+    "experimental": {
+        "cache_file": {
+            "enabled": true
+        },
+        "clash_api": {
+            "default_mode": "Rule",
+            "external_controller": "127.0.0.1:9090",
+            "external_ui": "ui",
+            "external_ui_download_detour": "🚀 节点选择",
+            "external_ui_download_url": "https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip"
+        }
+    },
+    "inbounds": [
+        {
+            "address": "172.19.0.1/30",
+            "auto_route": true,
+            "mtu": 9000,
+            "type": "tun"
+        }
+    ],
+    "log": {
+        "disabled": false,
+        "level": "info",
+        "timestamp": true
+    },
+    "ntp": {
+        "detour": "direct",
+        "enabled": true,
+        "interval": "30m0s",
+        "server": "time.apple.com",
+        "server_port": 123
+    },
+    "outbounds": [
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "23.162.152.22",
+            "server_port": 19999,
+            "tag": "🇫🇷 FR 001 | ⬇️ 23.97MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "server": "23.162.200.198",
+            "server_port": 18000,
+            "tag": "🇨🇦 CA 002 | ⬇️ 21.29MB/s",
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+        },
+        {
+            "server": "103.14.27.207",
+            "server_port": 1270,
+            "tag": "🇧🇷 BR 001 | ⬇️ 20.01MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "103.14.27.207",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "193.176.84.36",
+            "server_port": 9002,
+            "tag": "🇷🇴 RO 001 | ⬇️ 6.41MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "193.176.84.36",
+                "insecure": true
+            },
+            "type": "http"
+        },
+        {
+            "server": "167.88.63.47",
+            "server_port": 1270,
+            "tag": "🇺🇸 Rose | 🇺🇸 US | VMESS | 5027",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "67.220.95.49",
+            "server_port": 1270,
+            "tag": "4Mohsen-3919c11b1d",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "142.202.48.87",
+            "server_port": 1270,
+            "tag": "🇺🇸 Rose | 🇺🇸 US | VMESS | 5120",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "38.91.100.16",
+            "server_port": 1270,
+            "tag": "🇮🇷 4FreeIran-3aaa0726cf",
+            "tls": {
+                "enabled": true,
+                "server_name": "38.91.100.16",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "38.64.138.135",
+            "server_port": 1270,
+            "tag": "🇺🇸 Rose | 🇺🇸 US | VMESS | 1852",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "202.50.253.90",
+            "server_port": 19999,
+            "tag": "IT-202.50.253.90-0175",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "202.50.253.63",
+            "server_port": 19999,
+            "tag": "IT【高速节点：https://vip.a3f.xyz】2",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm"
+        },
+        {
+            "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+            "server": "82.38.31.48",
+            "server_port": 8080,
+            "tag": "🇬🇧 Relay_🇬🇧GB-🇳🇱NL_36",
+            "type": "shadowsocks",
+            "method": "chacha20-ietf-poly1305",
+            "network": "tcp"
+        },
+        {
+            "server": "134.195.196.211",
+            "server_port": 18000,
+            "tag": "🇨🇦 Rose | 🇨🇦 CA | VMESS | 1356",
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+        },
+        {
+            "server": "193.176.84.24",
+            "server_port": 9002,
+            "tag": "D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_4b2bbcd94441",
+            "tls": {
+                "enabled": true,
+                "server_name": "193.176.84.24",
+                "insecure": true
+            },
+            "type": "http"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "79.127.184.104",
+            "server_port": 19999,
+            "tag": "CH-79.127.184.104-0324",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "password": "14fFPrbezE3HDZzsMOr6",
+            "server": "23.251.121.242",
+            "server_port": 8080,
+            "tag": "🇺🇸 US 001 | ⬇️ 75.69MB/s",
+            "type": "shadowsocks",
+            "method": "rc4-md5",
+            "network": "tcp"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "193.151.163.18",
+            "server_port": 19999,
+            "tag": "🇺🇸 US 002 | ⬇️ 64.52MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "server": "84.17.41.2",
+            "server_port": 18000,
+            "tag": "🇺🇸 US 003 | ⬇️ 59.81MB/s",
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+        },
+        {
+            "server": "172.111.36.253",
+            "server_port": 1270,
+            "tag": "🇺🇸 US 004 | ⬇️ 52.26MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "38.22.17.219",
+            "server_port": 19999,
+            "tag": "🇺🇸 US 005 | ⬇️ 49.24MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "server": "67.220.74.250",
+            "server_port": 1270,
+            "tag": "🇺🇸 US 006 | ⬇️ 47.58MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "38.91.106.182",
+            "server_port": 1270,
+            "tag": "🇺🇸 US 007 | ⬇️ 46.77MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "38.91.107.188",
+            "server_port": 1270,
+            "tag": "🇺🇸 US 008 | ⬇️ 46.49MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "38.64.138.187",
+            "server_port": 1270,
+            "tag": "🇺🇸 US 009 | ⬇️ 46.08MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "162.251.60.97",
+            "server_port": 1270,
+            "tag": "🇺🇸 US 010 | ⬇️ 44.16MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "162.251.60.97",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "134.195.196.211",
+            "server_port": 18000,
+            "tag": "🇨🇦 CA 001 | ⬇️ 37.20MB/s",
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+        },
+        {
+            "server": "142.202.48.87",
+            "server_port": 1270,
+            "tag": "🇺🇸 US 011 | ⬇️ 36.88MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "107.172.18.132",
+            "server_port": 52080,
+            "tag": "🇺🇸 US 012 | ⬇️ 36.87MB/s",
+            "transport": {
+                "path": "/3x",
+                "type": "http",
+                "host": null,
+                "method": "GET"
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "2ceddc69-0f1a-44b2-b7b3-fd6674c3fc59"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "151.241.19.36",
+            "server_port": 19999,
+            "tag": "🇳🇱 NL 001 | ⬇️ 28.49MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "server": "67.220.85.46",
+            "server_port": 18000,
+            "tag": "🇺🇸 US 013 | ⬇️ 27.93MB/s",
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+        },
+        {
+            "password": "k1dBOmOB4oqi7Ump37a1bQ",
+            "server": "82.38.31.206",
+            "server_port": 8080,
+            "tag": "🇳🇱 NL 002 | ⬇️ 27.11MB/s",
+            "type": "shadowsocks",
+            "method": "chacha20-ietf-poly1305",
+            "network": "tcp"
+        },
+        {
+            "password": "k1dBOmOB4oqi7Ump37a1bQ",
+            "server": "82.38.31.207",
+            "server_port": 8080,
+            "tag": "🇳🇱 NL 003 | ⬇️ 26.95MB/s",
+            "type": "shadowsocks",
+            "method": "chacha20-ietf-poly1305",
+            "network": "tcp"
+        },
+        {
+            "password": "k1dBOmOB4oqi7Ump37a1bQ",
+            "server": "82.38.31.212",
+            "server_port": 8080,
+            "tag": "🇳🇱 NL 004 | ⬇️ 26.72MB/s",
+            "type": "shadowsocks",
+            "method": "chacha20-ietf-poly1305",
+            "network": "tcp"
+        },
+        {
+            "server": "46.105.222.157",
+            "server_port": 1270,
+            "tag": "🇫🇷 FR 002 | ⬇️ 25.90MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "202.50.253.18",
+            "server_port": 19999,
+            "tag": "🇮🇹 IT 001 | ⬇️ 25.69MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "202.50.253.72",
+            "server_port": 19999,
+            "tag": "🇮🇹 IT 003 | ⬇️ 25.00MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "password": "14fFPrbezE3HDZzsMOr6",
+            "server": "68.183.227.4",
+            "server_port": 8080,
+            "tag": "🇸🇬 SG 001 | ⬇️ 18.22MB/s",
+            "type": "shadowsocks",
+            "method": "rc4-md5",
+            "network": "tcp"
+        },
+        {
+            "password": "Z5lvhmLqSc",
+            "server": "173.234.15.84",
+            "server_port": 48994,
+            "tag": "🇸🇬 SG 002 | ⬇️ 17.74MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "173.234.15.84",
+                "insecure": true
+            },
+            "type": "trojan"
+        },
+        {
+            "server": "172.111.36.137",
+            "server_port": 1270,
+            "tag": "4Kian-2d361af2f9",
+            "tls": {
+                "enabled": true,
+                "server_name": "172.111.36.137",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "38.64.138.187",
+            "server_port": 1270,
+            "tag": "🇺🇸 Rose | 🇺🇸 US | VMESS | 1840",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "38.110.1.246",
+            "server_port": 18000,
+            "tag": "4Sarina-0a53e40ec3",
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+        },
+        {
+            "server": "38.91.107.84",
+            "server_port": 1270,
+            "tag": "🇺🇸 Rose | 🇺🇸 US | VMESS | 2663",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "162.251.62.42",
+            "server_port": 1270,
+            "tag": "🇺🇸 Rose | 🇺🇸 US | VMESS | 4050",
+            "tls": {
+                "enabled": true,
+                "server_name": "xmfhlpy.com",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "38.91.100.16",
+            "server_port": 1270,
+            "tag": "🇮🇷 4FreeIran-a5bcc7dea5",
+            "tls": {
+                "enabled": true,
+                "server_name": "38.91.100.16",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "server": "107.172.18.132",
+            "server_port": 52080,
+            "tag": "4Sarina-f8e8c44052",
+            "transport": {
+                "path": "/3x",
+                "type": "http",
+                "host": null,
+                "method": "GET"
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "2ceddc69-0f1a-44b2-b7b3-fd6674c3fc59"
+        },
+        {
+            "password": "k1dBOmOB4oqi7Ump37a1bQ",
+            "server": "82.38.31.217",
+            "server_port": 8080,
+            "tag": "🇳🇱 NL 001 | ⬇️ 26.89MB/s",
+            "type": "shadowsocks",
+            "method": "chacha20-ietf-poly1305",
+            "network": "tcp"
+        },
+        {
+            "server": "46.105.222.155",
+            "server_port": 1270,
+            "tag": "🇫🇷 FR 001 | ⬇️ 26.11MB/s",
+            "tls": {
+                "enabled": true,
+                "server_name": "46.105.222.155",
+                "insecure": true
+            },
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "5c040f1d-45db-43bd-8d46-e4950e433735"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "202.50.253.90",
+            "server_port": 19999,
+            "tag": "🇮🇹 IT 003 | ⬇️ 25.30MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "186.190.215.251",
+            "server_port": 19999,
+            "tag": "🇨🇭 CH 001 | ⬇️ 25.30MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "password": "ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=",
+            "server": "23.162.152.22",
+            "server_port": 19999,
+            "tag": "🇫🇷 FR 002 | ⬇️ 24.86MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+            "server": "82.38.31.48",
+            "server_port": 8080,
+            "tag": "🇳🇱 NL 002 | ⬇️ 24.02MB/s",
+            "type": "shadowsocks",
+            "method": "chacha20-ietf-poly1305",
+            "network": "tcp"
+        },
+        {
+            "password": "oZIoA69Q8yhcQV8ka3Pa3A",
+            "server": "82.38.31.62",
+            "server_port": 8080,
+            "tag": "🇳🇱 NL 003 | ⬇️ 23.91MB/s",
+            "type": "shadowsocks",
+            "method": "chacha20-ietf-poly1305",
+            "network": "tcp"
+        },
+        {
+            "server": "149.88.23.202",
+            "server_port": 18000,
+            "tag": "🇸🇬 SG 001 | ⬇️ 20.16MB/s",
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+        },
+        {
+            "server": "38.91.107.49",
+            "server_port": 18000,
+            "tag": "🇺🇸 US 001 | ⬇️ 13.73MB/s",
+            "type": "vmess",
+            "security": "auto",
+            "uuid": "f8c8dc3d-0d37-46b0-8b34-a7232882fcfe"
+        },
+        {
+            "password": "pKEW8JPByTVTLtM",
+            "server": "15.204.247.244",
+            "server_port": 443,
+            "tag": "🇺🇸 US 002 | ⬇️ 7.90MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "password": "kDWvXYZoTBcGkC4",
+            "server": "15.204.246.108",
+            "server_port": 8881,
+            "tag": "🇺🇸 US 003 | ⬇️ 5.15MB/s",
+            "type": "shadowsocks",
+            "method": "aes-256-gcm",
+            "network": "tcp"
+        },
+        {
+            "default": "🗽 自动",
+            "outbounds": [
+                "🗽 自动",
+                "🌏 亚洲",
+                "🌎 美洲",
+                "🌍 欧洲",
+                "🟢 直连"
+            ],
+            "tag": "🚀 节点选择",
+            "type": "selector"
+        },
+        {
+            "default": "🗽 自动",
+            "interrupt_exist_connections": true,
+            "outbounds": [
+                "🗽 自动",
+                "🌎 美洲",
+                "🌍 欧洲"
+            ],
+            "tag": "🤖 AI",
+            "type": "selector"
+        },
+        {
+            "default": "🟢 直连",
+            "interrupt_exist_connections": true,
+            "outbounds": [
+                "🟢 直连",
+                "🚀 节点选择"
+            ],
+            "tag": "🍎 苹果",
+            "type": "selector"
+        },
+        {
+            "default": "🚀 节点选择",
+            "outbounds": [
+                "🟢 直连",
+                "🚀 节点选择"
+            ],
+            "tag": "🐟 漏网之鱼",
+            "type": "selector"
+        },
+        {
+            "interrupt_exist_connections": true,
+            "outbounds": [
+                "🇫🇷 FR 001 | ⬇️ 23.97MB/s",
+                "🇨🇦 CA 002 | ⬇️ 21.29MB/s",
+                "🇧🇷 BR 001 | ⬇️ 20.01MB/s",
+                "🇷🇴 RO 001 | ⬇️ 6.41MB/s",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 5027",
+                "4Mohsen-3919c11b1d",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 5120",
+                "🇮🇷 4FreeIran-3aaa0726cf",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 1852",
+                "IT-202.50.253.90-0175",
+                "IT【高速节点：https://vip.a3f.xyz】2",
+                "🇬🇧 Relay_🇬🇧GB-🇳🇱NL_36",
+                "🇨🇦 Rose | 🇨🇦 CA | VMESS | 1356",
+                "D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_4b2bbcd94441",
+                "CH-79.127.184.104-0324",
+                "🇺🇸 US 001 | ⬇️ 75.69MB/s",
+                "🇺🇸 US 002 | ⬇️ 64.52MB/s",
+                "🇺🇸 US 003 | ⬇️ 59.81MB/s",
+                "🇺🇸 US 004 | ⬇️ 52.26MB/s",
+                "🇺🇸 US 005 | ⬇️ 49.24MB/s",
+                "🇺🇸 US 006 | ⬇️ 47.58MB/s",
+                "🇺🇸 US 007 | ⬇️ 46.77MB/s",
+                "🇺🇸 US 008 | ⬇️ 46.49MB/s",
+                "🇺🇸 US 009 | ⬇️ 46.08MB/s",
+                "🇺🇸 US 010 | ⬇️ 44.16MB/s",
+                "🇨🇦 CA 001 | ⬇️ 37.20MB/s",
+                "🇺🇸 US 011 | ⬇️ 36.88MB/s",
+                "🇺🇸 US 012 | ⬇️ 36.87MB/s",
+                "🇳🇱 NL 001 | ⬇️ 28.49MB/s",
+                "🇺🇸 US 013 | ⬇️ 27.93MB/s",
+                "🇳🇱 NL 002 | ⬇️ 27.11MB/s",
+                "🇳🇱 NL 003 | ⬇️ 26.95MB/s",
+                "🇳🇱 NL 004 | ⬇️ 26.72MB/s",
+                "🇫🇷 FR 002 | ⬇️ 25.90MB/s",
+                "🇮🇹 IT 001 | ⬇️ 25.69MB/s",
+                "🇮🇹 IT 003 | ⬇️ 25.00MB/s",
+                "🇸🇬 SG 001 | ⬇️ 18.22MB/s",
+                "🇸🇬 SG 002 | ⬇️ 17.74MB/s",
+                "4Kian-2d361af2f9",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 1840",
+                "4Sarina-0a53e40ec3",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 2663",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 4050",
+                "🇮🇷 4FreeIran-a5bcc7dea5",
+                "4Sarina-f8e8c44052",
+                "🇳🇱 NL 001 | ⬇️ 26.89MB/s",
+                "🇫🇷 FR 001 | ⬇️ 26.11MB/s",
+                "🇮🇹 IT 003 | ⬇️ 25.30MB/s",
+                "🇨🇭 CH 001 | ⬇️ 25.30MB/s",
+                "🇫🇷 FR 002 | ⬇️ 24.86MB/s",
+                "🇳🇱 NL 002 | ⬇️ 24.02MB/s",
+                "🇳🇱 NL 003 | ⬇️ 23.91MB/s",
+                "🇸🇬 SG 001 | ⬇️ 20.16MB/s",
+                "🇺🇸 US 001 | ⬇️ 13.73MB/s",
+                "🇺🇸 US 002 | ⬇️ 7.90MB/s",
+                "🇺🇸 US 003 | ⬇️ 5.15MB/s"
+            ],
+            "tag": "🗽 自动",
+            "type": "urltest"
+        },
+        {
+            "interrupt_exist_connections": true,
+            "outbounds": [
+                "🇸🇬 SG 001 | ⬇️ 18.22MB/s",
+                "🇸🇬 SG 002 | ⬇️ 17.74MB/s",
+                "🇸🇬 SG 001 | ⬇️ 20.16MB/s"
+            ],
+            "tag": "🌏 亚洲",
+            "type": "urltest"
+        },
+        {
+            "interrupt_exist_connections": true,
+            "outbounds": [
+                "🇨🇦 CA 002 | ⬇️ 21.29MB/s",
+                "🇧🇷 BR 001 | ⬇️ 20.01MB/s",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 5027",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 5120",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 1852",
+                "🇨🇦 Rose | 🇨🇦 CA | VMESS | 1356",
+                "🇺🇸 US 001 | ⬇️ 75.69MB/s",
+                "🇺🇸 US 002 | ⬇️ 64.52MB/s",
+                "🇺🇸 US 003 | ⬇️ 59.81MB/s",
+                "🇺🇸 US 004 | ⬇️ 52.26MB/s",
+                "🇺🇸 US 005 | ⬇️ 49.24MB/s",
+                "🇺🇸 US 006 | ⬇️ 47.58MB/s",
+                "🇺🇸 US 007 | ⬇️ 46.77MB/s",
+                "🇺🇸 US 008 | ⬇️ 46.49MB/s",
+                "🇺🇸 US 009 | ⬇️ 46.08MB/s",
+                "🇺🇸 US 010 | ⬇️ 44.16MB/s",
+                "🇨🇦 CA 001 | ⬇️ 37.20MB/s",
+                "🇺🇸 US 011 | ⬇️ 36.88MB/s",
+                "🇺🇸 US 012 | ⬇️ 36.87MB/s",
+                "🇺🇸 US 013 | ⬇️ 27.93MB/s",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 1840",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 2663",
+                "🇺🇸 Rose | 🇺🇸 US | VMESS | 4050",
+                "🇺🇸 US 001 | ⬇️ 13.73MB/s",
+                "🇺🇸 US 002 | ⬇️ 7.90MB/s",
+                "🇺🇸 US 003 | ⬇️ 5.15MB/s"
+            ],
+            "tag": "🌎 美洲",
+            "type": "urltest"
+        },
+        {
+            "interrupt_exist_connections": true,
+            "interval": "5m",
+            "outbounds": [
+                "🇫🇷 FR 001 | ⬇️ 23.97MB/s",
+                "🇷🇴 RO 001 | ⬇️ 6.41MB/s",
+                "🇬🇧 Relay_🇬🇧GB-🇳🇱NL_36",
+                "D🔴🇷🇴hos[🤖💬🔮🧩]_dokng.com_4b2bbcd94441",
+                "🇳🇱 NL 001 | ⬇️ 28.49MB/s",
+                "🇳🇱 NL 002 | ⬇️ 27.11MB/s",
+                "🇳🇱 NL 003 | ⬇️ 26.95MB/s",
+                "🇳🇱 NL 004 | ⬇️ 26.72MB/s",
+                "🇫🇷 FR 002 | ⬇️ 25.90MB/s",
+                "🇮🇹 IT 001 | ⬇️ 25.69MB/s",
+                "🇮🇹 IT 003 | ⬇️ 25.00MB/s",
+                "🇳🇱 NL 001 | ⬇️ 26.89MB/s",
+                "🇫🇷 FR 001 | ⬇️ 26.11MB/s",
+                "🇮🇹 IT 003 | ⬇️ 25.30MB/s",
+                "🇨🇭 CH 001 | ⬇️ 25.30MB/s",
+                "🇫🇷 FR 002 | ⬇️ 24.86MB/s",
+                "🇳🇱 NL 002 | ⬇️ 24.02MB/s",
+                "🇳🇱 NL 003 | ⬇️ 23.91MB/s"
+            ],
+            "tag": "🌍 欧洲",
+            "type": "urltest"
+        },
+        {
+            "tag": "🟢 直连",
+            "type": "direct"
+        }
+    ],
+    "route": {
+        "auto_detect_interface": true,
+        "final": "🐟 漏网之鱼",
+        "rule_set": [
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "geosite-geolocation-!cn",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-geolocation-!cn.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "geosite-cn",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-cn.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "geosite-google",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-google.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "geosite-apple",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-apple.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "geosite-adblockplus",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-adblockplus.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "geosite-adguard",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/SagerNet/sing-geosite/rule-set/geosite-adguard.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "YouTube",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/Toperlock/sing-box-geosite/main/rule/YouTube.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "OpenAI",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/Toperlock/sing-box-geosite/main/rule/OpenAI.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "source",
+                "tag": "TikTok",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/Toperlock/sing-box-geosite/main/rule/TikTok.json"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "Telegram",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/Toperlock/sing-box-geosite/main/rule/Telegram.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "Twitter",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/Toperlock/sing-box-geosite/main/rule/Twitter.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "Netflix",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/Toperlock/sing-box-geosite/main/rule/Netflix.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "GFW",
+                "type": "remote",
+                "url": "https://raw.githubusercontent.com/Toperlock/sing-box-geosite/main/rule/gfw.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "ai",
+                "type": "remote",
+                "url": "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/ai.srs"
+            },
+            {
+                "download_detour": "🚀 节点选择",
+                "format": "binary",
+                "tag": "ads",
+                "type": "remote",
+                "url": "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/ads.srs"
+            }
+        ],
+        "rules": [
+            {
+                "action": "sniff"
+            },
+            {
+                "action": "hijack-dns",
+                "protocol": "dns"
+            },
+            {
+                "clash_mode": "direct",
+                "outbound": "🟢 直连"
+            },
+            {
+                "clash_mode": "global",
+                "outbound": "🚀 节点选择"
+            },
+            {
+                "ip_is_private": true,
+                "outbound": "🟢 直连"
+            },
+            {
+                "outbound": "🍎 苹果",
+                "rule_set": "geosite-apple"
+            },
+            {
+                "outbound": "🤖 AI",
+                "rule_set": [
+                    "OpenAI",
+                    "ai"
+                ]
+            },
+            {
+                "action": "reject",
+                "protocol": "quic"
+            },
+            {
+                "action": "reject",
+                "rule_set": [
+                    "geosite-adblockplus",
+                    "geosite-adguard",
+                    "ads"
+                ]
+            },
+            {
+                "outbound": "🚀 节点选择",
+                "rule_set": [
+                    "GFW",
+                    "TikTok",
+                    "Telegram",
+                    "Netflix"
+                ]
+            },
+            {
+                "outbound": "🟢 直连",
+                "rule_set": "geosite-cn"
+            },
+            {
+                "mode": "and",
+                "outbound": "🚀 节点选择",
+                "rules": [
+                    {
+                        "rule_set": "geosite-geolocation-!cn"
+                    },
+                    {
+                        "invert": true,
+                        "rule_set": "geosite-cn"
+                    }
+                ],
+                "type": "logical"
+            }
+        ]
+    }
+}
